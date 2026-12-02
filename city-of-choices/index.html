@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101923" />
+  <title>City of Choices — A Day in the Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-column">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="City of Choices home">
+          <span class="brand-mark">C<span>o</span></span>
+          <span><strong>CITY OF CHOICES</strong><small>THE FUTURE-READY SIMULATION</small></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-dot"></span><span class="eyebrow">DAY 01 / LIVE SIMULATION</span>
+          <button class="icon-button" id="soundToggle" title="Toggle ambience" aria-label="Toggle ambience">♫</button>
+        </div>
+      </header>
+
+      <section id="startScreen" class="start-screen">
+        <div class="start-backdrop"></div>
+        <div class="start-content">
+          <p class="eyebrow accent">YOUR FIRST DAY. YOUR NEXT CHAPTER.</p>
+          <h1>Every choice<br>leaves a <em>mark.</em></h1>
+          <p class="start-copy">One working day. Five connected missions. The way you work shapes the professional you become.</p>
+          <div class="start-meta">
+            <span><b>05</b> MISSIONS</span><span><b>05</b> CORE SKILLS</span><span><b>01</b> REAL YOU</span>
+          </div>
+          <button id="beginButton" class="primary-button">Start your day <span>↗</span></button>
+          <p class="microcopy">WASD / ARROW KEYS TO MOVE · E TO INTERACT</p>
+        </div>
+        <div class="start-art" aria-hidden="true">
+          <div class="sun"></div><div class="cityline cityline-back"></div><div class="cityline cityline-front"></div>
+          <div class="road"></div><div class="figure"><i></i></div>
+          <div class="floating-card"><span class="card-dot"></span><span>YOUR STORY<br><b>STARTS HERE</b></span></div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen hidden">
+        <div class="scene-heading">
+          <div><p class="eyebrow" id="sceneTime">08:30 AM · MORNING</p><h2 id="sceneTitle">The City Wakes</h2></div>
+          <div class="objective-pill"><span class="objective-icon">◎</span><span id="objectiveText">Find your team lead</span></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="world" width="960" height="600" aria-label="Interactive city game map"></canvas>
+          <div class="map-vignette"></div>
+          <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move <span>·</span> <kbd>E</kbd> interact</div>
+          <div class="location-tag"><span class="live-dot"></span><span id="locationName">CENTRAL DISTRICT</span></div>
+          <div id="interactPrompt" class="interact-prompt hidden">E &nbsp; TALK / INTERACT</div>
+        </div>
+        <div class="game-bottom">
+          <div class="mission-progress"><div class="progress-label"><span>DAY PROGRESS</span><b id="progressText">0 / 5 missions</b></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div></div>
+          <div class="bottom-note"><span class="tiny-spark">✦</span> Decisions have consequences. Your story is yours.</div>
+        </div>
+      </section>
+    </section>
+
+    <aside id="dashboard" class="dashboard hidden">
+      <div class="dash-header"><div><p class="eyebrow">PLAYER DOSSIER</p><h2>Today's profile</h2></div><span class="level-chip" id="levelChip">LVL 01</span></div>
+      <div class="player-card">
+        <div class="avatar">P<span>✦</span></div><div><strong>New Professional</strong><small id="playerMood">Ready for the day</small></div><div class="xp-badge"><b id="xpValue">0</b><small>XP</small></div>
+      </div>
+      <div class="stat-heading"><span>CORE SKILLS</span><span class="muted">LIVE TRACKING</span></div>
+      <div id="skillList" class="skill-list"></div>
+      <div class="dash-divider"></div>
+      <div class="stat-heading"><span>MISSION LOG</span><span id="logCount" class="muted">0 EVENTS</span></div>
+      <div id="eventLog" class="event-log"><p class="empty-log">Your decisions will appear here.</p></div>
+      <div class="dash-footer"><span class="footer-mark">Co</span><span>YOUR ACTIONS ARE THE DATA.<br><b>GROWTH IS THE OUTCOME.</b></span></div>
+    </aside>
+  </main>
+
+  <div id="dialogOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-panel">
+      <div class="dialog-top"><span class="dialog-tag" id="dialogTag">MISSION 01</span><button id="closeDialog" class="text-button" aria-label="Close dialog">✕</button></div>
+      <div class="dialog-person"><div id="npcAvatar" class="npc-avatar">M</div><div><strong id="npcName">Maya Chen</strong><small id="npcRole">Team Lead</small></div><span class="dialog-location" id="dialogLocation">OFFICE</span></div>
+      <h2 id="dialogTitle">The Monday Morning Crunch</h2>
+      <p id="dialogStory" class="dialog-story"></p>
+      <div id="choiceList" class="choice-list"></div>
+      <div id="feedbackPanel" class="feedback-panel hidden">
+        <div class="feedback-icon">↗</div><div><span class="eyebrow">CHOICE CONSEQUENCE</span><p id="feedbackText"></p><div id="skillImpact" class="skill-impact"></div></div>
+      </div>
+      <div class="dialog-actions"><span id="dialogHint" class="microcopy">CHOOSE A RESPONSE TO CONTINUE</span><button id="continueButton" class="primary-button hidden">Continue <span>→</span></button></div>
+    </div>
+  </div>
+
+  <div id="reflectionOverlay" class="reflection-overlay hidden">
+    <div class="reflection-scene">
+      <div class="reflection-sun"></div><div class="reflection-skyline"></div><div class="roof-rail"></div>
+      <div class="sitting-character"><span></span></div>
+      <div class="reflection-label"><span class="live-dot"></span> 06:45 PM · END OF DAY</div>
+    </div>
+    <article class="reflection-report">
+      <div class="report-top"><span class="eyebrow accent">END-OF-DAY REFLECTION</span><span class="report-seal">Co / 01</span></div>
+      <h1>Look how far<br>you've <em>come.</em></h1>
+      <p class="report-intro">The city is slowing down. You finally have a moment to look back—not to judge yourself, but to understand yourself.</p>
+      <div id="reflectionBody" class="reflection-body"></div>
+      <div class="report-skills"><div class="stat-heading"><span>YOUR PROFESSIONAL PROFILE</span><span class="muted">BASED ON YOUR CHOICES</span></div><div id="finalSkillList" class="final-skill-list"></div></div>
+      <div id="badgeArea" class="badge-area"></div>
+      <div class="tomorrow-card"><span class="eyebrow">YOUR NEXT MOVE</span><p id="tomorrowText"></p></div>
+      <div class="report-actions"><button id="restartButton" class="primary-button">Play another day <span>↻</span></button><button id="downloadReport" class="secondary-button">Export reflection ↗</button></div>
+      <p class="microcopy report-foot">CITY OF CHOICES · YOUR CODE SHOWS WHAT YOU CAN BUILD. YOUR BEHAVIOUR SHOWS WHO YOU ARE BECOMING.</p>
+    </article>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
